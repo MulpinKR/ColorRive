@@ -1,0 +1,100 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free";
+    font-weight: bold;
+    font-size: 14px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(26, 26, 26, 0.9);
+    color: #FFA500;
+    border-bottom: 3px solid #FF8C00;
+}
+
+tooltip {
+    background: #1A1A1A;
+    border: 2px solid #FF8C00;
+    border-radius: 5px;
+}
+
+tooltip label {
+    color: #FFA500;
+}
+
+#tags button {
+    padding: 0 5px;
+    background: transparent;
+    color: #8B4513;
+    border-bottom: 3px solid transparent;
+}
+
+#tags button:hover {
+    background: rgba(255, 140, 0, 0.2);
+}
+
+#tags button.active {
+    color: #FF8C00;
+    border-bottom: 3px solid #FF8C00;
+}
+
+#tags button.urgent {
+    color: #FF4500;
+}
+
+#clock,
+#tray,
+#network,
+#pulseaudio,
+#custom-volume,
+#custom-bluetooth,
+#battery {
+    padding: 0 10px;
+    margin: 0 5px;
+    color: #FFA500;
+}
+
+#clock {
+    background: rgba(255, 140, 0, 0.2);
+    border-radius: 5px;
+}
+
+#network {
+    background: rgba(255, 165, 0, 0.15);
+    border-radius: 5px;
+}
+
+#pulseaudio,
+#custom-volume,
+#custom-bluetooth,
+#custom-wlogout {
+    background: rgba(255, 99, 71, 0.15);
+    border-radius: 5px;
+    padding: 0 15px;
+}
+
+#custom-wlogout {
+    font-size: 16px;
+}
+
+#battery {
+    background: rgba(255, 69, 0, 0.15);
+    border-radius: 5px;
+}
+
+#battery.warning {
+    color: #FF4500;
+}
+
+#battery.critical {
+    color: #FF0000;
+    animation: blink 1s linear infinite alternate;
+}
+
+@keyframes blink {
+    to {
+        background-color: #FF0000;
+        color: #1A1A1A;
+    }
+}

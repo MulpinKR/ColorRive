@@ -1,0 +1,11 @@
+# Backups
+*.backup
+*.bak
+
+# Temporary files
+*.tmp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db

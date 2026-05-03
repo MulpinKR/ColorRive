@@ -1,0 +1,118 @@
+#!/bin/sh
+
+# Orange Rice for River WM
+# Colors: Orange theme with variants
+
+# Orange color palette
+orange_focus="#FF8C00"
+orange_unfocus="#808080"
+orange_border="#FF6347"
+orange_background="#1A1A1A"
+orange_foreground="#FFA500"
+orange_accent="#FF4500"
+
+# Terminal
+term="ghostty"
+
+# Set background with orange tint
+swaybg -i ~/Pictures/xauu0dlxool51.jpg &
+
+# Notification daemon
+dunst -conf ~/.config/dunst/dunstrc &
+
+# Status bar with orange theme
+waybar &
+
+# Set orange border colors
+riverctl border-color-focused 0xFF8C00
+riverctl border-color-unfocused 0x808080
+riverctl border-width 3
+
+# Startup applications
+riverctl spawn "ghostty"
+
+# Keybindings - Mod4 = Super/Windows key
+
+# Launch terminal
+riverctl map normal Mod4 Return spawn "$term"
+
+# Close focused view
+riverctl map normal Mod4 Q close
+
+# Exit river - return to SDDM
+riverctl map normal Mod4+Shift Q spawn "loginctl terminate-session $XDG_SESSION_ID"
+
+# Application launchers
+riverctl map normal Mod4 D spawn "rofi -show drun"
+
+# Firefox with orange theme hint
+riverctl map normal Mod4 B spawn "firefox"
+
+# File manager
+riverctl map normal Mod4 E spawn "pcmanfm"
+
+# Layout control - rivertile
+riverctl default-layout rivertile
+
+# Resize views (move floating views)
+riverctl map normal Mod4 H send-layout-cmd rivertile "move-focused -0.05 0"
+riverctl map normal Mod4 L send-layout-cmd rivertile "move-focused 0.05 0"
+riverctl map normal Mod4 J send-layout-cmd rivertile "move-focused 0 -0.05"
+riverctl map normal Mod4 K send-layout-cmd rivertile "move-focused 0 0.05"
+
+# Focus movement
+riverctl map normal Mod4 Left focus-view left
+riverctl map normal Mod4 Right focus-view right
+riverctl map normal Mod4 Down focus-view down
+riverctl map normal Mod4 Up focus-view up
+
+# Swap views
+riverctl map normal Mod4+Shift H swap left
+riverctl map normal Mod4+Shift L swap right
+riverctl map normal Mod4+Shift J swap down
+riverctl map normal Mod4+Shift K swap up
+
+# Toggle float and fullscreen
+riverctl map normal Mod4 F toggle-float
+riverctl map normal Mod4+Shift F toggle-fullscreen
+
+# Mouse bindings for moving and resizing windows
+riverctl map-pointer normal Mod4 BTN_LEFT move-view
+riverctl map-pointer normal Mod4 BTN_RIGHT resize-view
+
+# Tags (workspaces) 1-9
+for i in $(seq 1 9); do
+    riverctl map normal Mod4 $i set-focused-tags $i
+    riverctl map normal Mod4+Shift $i set-view-tags $i
+done
+
+# Return to all tags view
+riverctl map normal Mod4 0 set-focused-tags $((1 << 9)) -1
+
+# Next/previous tag
+riverctl map normal Mod4 Tab set-next-focus
+riverctl map normal Mod4+Shift Tab set-previous-focus
+
+# Snap views to corners/edges
+riverctl map normal Mod4+Control H snap left
+riverctl map normal Mod4+Control L snap right
+riverctl map normal Mod4+Control J snap down
+riverctl map normal Mod4+Control K snap up
+
+# Screenshot
+riverctl map normal Mod4+Print spawn "grim -g \"$(slurp)\" ~/Pictures/screenshots/$(date +%s).png"
+
+# Volume controls (PipeWire/wireplumber) - using special keys
+riverctl map normal None XF86AudioRaiseVolume spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
+riverctl map normal None XF86AudioLowerVolume spawn "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+riverctl map normal None XF86AudioMute spawn "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+
+# Brightness - using special keys (Fn+F6/F7)
+riverctl map normal None XF86MonBrightnessUp spawn "brightnessctl set +5%"
+riverctl map normal None XF86MonBrightnessDown spawn "brightnessctl set 5%-"
+
+# Reload river config
+riverctl map normal Mod4+Shift R spawn "sh ~/.config/river/init"
+
+# Set keyboard layout (optional)
+riverctl keyboard-layout us,ru,ua

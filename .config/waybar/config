@@ -1,0 +1,70 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 50,
+    "modules-left": ["river/tags", "tray"],
+    "modules-center": [],
+    "modules-right": ["network", "custom/volume", "custom/bluetooth", "battery", "clock", "custom/wlogout"],
+
+    "river/tags": {
+        "num-tags": 9,
+        "tag-labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+        "disable-click": false
+    },
+
+    "clock": {
+        "format": " {:%H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+
+    "tray": {
+        "icon-size": 13,
+        "spacing": 10
+    },
+
+    "network": {
+        "format-wifi": "  {signalStrength}%",
+        "format-ethernet": "{ipaddr}/{cidr}",
+        "tooltip-format": "{essid} - {ifname} via {gwaddr}",
+        "format-linked": "{ifname} (No IP)",
+        "format-disconnected": "Disconnected ⚠",
+        "format-alt": "{ifname}:{essid} {ipaddr}/{cidr}"
+    },
+
+    "custom/volume": {
+        "format": "{}",
+        "interval": 1,
+        "exec": "~/.config/waybar/scripts/volume.sh",
+        "on-click": "~/.config/waybar/scripts/volume.sh mute",
+        "on-click-right": "~/.config/waybar/scripts/volume.sh pavucontrol",
+        "on-scroll-up": "~/.config/waybar/scripts/volume.sh up",
+        "on-scroll-down": "~/.config/waybar/scripts/volume.sh down",
+        "tooltip": true
+    },
+
+    "custom/bluetooth": {
+        "interval": 3,
+        "exec": "/home/mulpin/.config/waybar/scripts/bluetooth.sh",
+        "on-click": "blueman-manager &",
+        "tooltip": "Click to open blueman"
+    },
+
+    "custom/wlogout": {
+        "format": "  ",
+        "on-click": "wlogout",
+        "tooltip": "Logout (wlogout)"
+    },
+
+    "battery": {
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-alt": "{time} {icon}",
+        "format-icons": ["", "", "", "", ""]
+    }
+}
