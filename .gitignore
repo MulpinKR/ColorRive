@@ -1,11 +1,8 @@
-# Backups
-*.backup
-*.bak
-
-# Temporary files
-*.tmp
+# Ignore temporary files
+*.log
+*.swp
 *~
 
-# OS files
+# Ignore OS files
 .DS_Store
 Thumbs.db
