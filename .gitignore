@@ -1,8 +1,8 @@
-# Ignore temporary files
-*.log
-*.swp
-*~
+# Ignore backup files
+*.backup
+*.bak
 
-# Ignore OS files
-.DS_Store
-Thumbs.db
+# Ignore sensitive files
+*.key
+*.pem
+.env
